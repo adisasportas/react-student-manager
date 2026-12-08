@@ -40,5 +40,6 @@
   },
   "devDependencies": {
     "prettier": "^3.3.3"
-  }
+  },
+  "homepage": "https://adisasportas.github.io/react-student-manager"
 }
