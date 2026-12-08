@@ -1,5 +1,5 @@
 import React from 'react';
-import { StudentProvider } from './context/Context';
+import { StudentProvider } from './context/StudentContext';
 import StudentForm from './components/StudentForm';
 import StudentList from './components/StudentList';
 

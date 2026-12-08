@@ -1,32 +1,28 @@
-import React, { useState, useContext } from 'react';
-import { StudentContext } from '../context/Context';
+import { useState } from 'react';
+import { useStudents } from '../context/StudentContext';
+import { validateStudent } from '../utils/validation';
 
-const StudentForm = () => {
+export default function StudentForm() {
   const [name, setName] = useState('');
   const [score, setScore] = useState('');
-  const { addStudent } = useContext(StudentContext);
+  const { addStudent } = useStudents();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const trimmedName = name.trim();
-    const numericScore = Number(score);
-    if (!trimmedName) {
-      alert('Please enter a student name');
+    const error = validateStudent(name, score);
+    if (error) {
+      alert(error);
       return;
     }
-    if (score !== '' && Number.isFinite(numericScore) && numericScore >= 0 && numericScore <= 100) {
-      const newStudent = {
-        name: trimmedName,
-        score: numericScore,
-        // Date.now() alone can repeat when adding quickly
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      };
-      addStudent(newStudent);
-      setName('');
-      setScore('');
-    } else {
-      alert("Please enter a valid score between 0 and 100");
-    }
+
+    addStudent({
+      name: name.trim(),
+      score: Number(score),
+      // Date.now() alone can repeat when adding quickly
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    });
+    setName('');
+    setScore('');
   };
 
   return (
@@ -50,6 +46,4 @@ const StudentForm = () => {
       <button type="submit">Add Student</button>
     </form>
   );
-};
-
-export default StudentForm;
+}
