@@ -23,7 +23,7 @@ test('adds and removes students, saving to localStorage', () => {
 });
 
 test('rejects blank names', () => {
-  window.alert = jest.fn();
+  window.alert = vi.fn();
   render(<App />);
   addStudent('   ', '50');
   expect(window.alert).toHaveBeenCalled();
