@@ -1,18 +1,23 @@
-import React from 'react';
 import { StudentProvider } from './context/StudentContext';
 import StudentForm from './components/StudentForm';
 import StudentList from './components/StudentList';
+import './App.css';
 
-const App = () => {
+export default function App() {
   return (
     <StudentProvider>
-      <div>
-        <h1>Student Management App</h1>
-        <StudentForm />
-        <StudentList />
-      </div>
+      <main className="app">
+        <header className="app-header">
+          <h1>Student Management App</h1>
+          <p>Add students and scores - saved in your browser.</p>
+        </header>
+        <section className="card">
+          <StudentForm />
+        </section>
+        <section className="card">
+          <StudentList />
+        </section>
+      </main>
     </StudentProvider>
   );
-};
-
-export default App;
+}
