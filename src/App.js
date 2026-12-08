@@ -1,6 +1,6 @@
 import React from 'react';
 import { StudentProvider } from './context/Context';
-import StudentForm from './components/StudentFrom';
+import StudentForm from './components/StudentForm';
 import StudentList from './components/StudentList';
 
 const App = () => {
