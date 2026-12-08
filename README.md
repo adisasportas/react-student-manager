@@ -17,7 +17,7 @@ A small React app for adding students with a score (0-100) and removing them. Th
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-The app opens at http://localhost:3000.
+Requires Node.js 20.19 or newer. The app opens at http://localhost:5173/react-student-manager/.
