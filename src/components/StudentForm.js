@@ -8,11 +8,18 @@ const StudentForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (name && score !== '' && score >= 0 && score <= 100) {
+    const trimmedName = name.trim();
+    const numericScore = Number(score);
+    if (!trimmedName) {
+      alert('Please enter a student name');
+      return;
+    }
+    if (score !== '' && Number.isFinite(numericScore) && numericScore >= 0 && numericScore <= 100) {
       const newStudent = {
-        name,
-        score: Number(score),
-        id: Date.now(),
+        name: trimmedName,
+        score: numericScore,
+        // Date.now() alone can repeat when adding quickly
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       };
       addStudent(newStudent);
       setName('');
